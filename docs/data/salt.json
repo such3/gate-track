@@ -1,0 +1,7 @@
+{
+  "salt_b64": "Mtvnu3R5aeD5mofOgcUupw==",
+  "iterations": 600000,
+  "kdf": "PBKDF2-HMAC-SHA256",
+  "cipher": "AES-256-GCM",
+  "created_at": "2026-08-14T02:33:39+00:00"
+}
