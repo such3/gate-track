@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GATE Progress</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================== LOCK SCREEN ============================== -->
+  <section id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-mark">GT</div>
+      <h1>GATE Progress</h1>
+      <p class="lock-sub">Enter your passphrase to unlock your tracked data.</p>
+      <form id="lock-form" autocomplete="off">
+        <input id="lock-password" type="password" autocomplete="current-password"
+               placeholder="Passphrase" required>
+        <button type="submit" id="lock-submit">Unlock</button>
+      </form>
+      <p id="lock-error" class="lock-error" hidden></p>
+      <p id="lock-loading" class="lock-loading" hidden>Decrypting&hellip;</p>
+      <p class="lock-note">Decryption happens in your browser. Nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <!-- ============================== APP SHELL ============================== -->
+  <div id="app-shell" class="app-shell" hidden>
+
+    <header class="topbar">
+      <div class="topbar-title">
+        <span class="topbar-mark">GT</span>
+        <div>
+          <h1 id="site-title">GATE Progress</h1>
+          <p id="site-meta" class="topbar-meta"></p>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="overview" role="tab">Overview</button>
+        <button class="tab-btn" data-tab="subjects" role="tab">Subjects</button>
+        <button class="tab-btn" data-tab="activity" role="tab">Activity</button>
+        <button class="tab-btn" data-tab="questions" role="tab">Questions</button>
+      </nav>
+      <button id="lock-again" class="ghost-btn" title="Lock this page again">Lock</button>
+    </header>
+
+    <main class="content">
+
+      <!-- ---------------- OVERVIEW ---------------- -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="card-grid" id="overview-cards"></div>
+        <div class="panel" id="overview-volumes-panel">
+          <h2>Volumes</h2>
+          <div id="overview-volumes" class="volume-list"></div>
+        </div>
+      </section>
+
+      <!-- ---------------- SUBJECTS ---------------- -->
+      <section id="tab-subjects" class="tab-panel">
+        <div class="panel-header">
+          <h2>By subject</h2>
+          <label class="inline-check">
+            <input type="checkbox" id="subjects-worst-first" checked>
+            Worst first
+          </label>
+        </div>
+        <div id="subjects-list" class="subjects-list"></div>
+      </section>
+
+      <!-- ---------------- ACTIVITY ---------------- -->
+      <section id="tab-activity" class="tab-panel">
+        <div class="card-grid" id="activity-cards"></div>
+        <div class="panel">
+          <h2>Last 18 weeks</h2>
+          <div id="heatmap-wrap" class="heatmap-wrap">
+            <svg id="heatmap-svg" viewBox="0 0 900 140"></svg>
+          </div>
+          <p id="heatmap-hint" class="muted small">Hover a square to see that day's count.</p>
+        </div>
+        <div class="panel">
+          <h2>By day</h2>
+          <div class="table-wrap" id="activity-table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Total</th><th>L1</th><th>L2</th><th>L3</th></tr></thead>
+              <tbody id="activity-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------- QUESTIONS ---------------- -->
+      <section id="tab-questions" class="tab-panel">
+        <div class="filters">
+          <input id="q-search" type="search" placeholder="Search by ID or title&hellip;">
+          <select id="q-chapter"><option value="">All subjects</option></select>
+          <div class="level-filters" id="q-levels">
+            <label><input type="checkbox" value="L1" checked> L1</label>
+            <label><input type="checkbox" value="L2" checked> L2</label>
+            <label><input type="checkbox" value="L3" checked> L3</label>
+            <label><input type="checkbox" value="NONE" checked> Not attempted</label>
+          </div>
+        </div>
+        <p id="q-count" class="muted small"></p>
+        <div id="q-list" class="q-list"></div>
+        <button id="q-load-more" class="ghost-btn" hidden>Load more</button>
+      </section>
+
+    </main>
+
+    <footer class="foot">
+      <span id="foot-note"></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
